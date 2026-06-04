@@ -4,12 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   // @ts-ignore
-  allowedDevOrigins: ['192.168.110.238', 'localhost', '127.0.0.1'],
+  allowedDevOrigins: ["192.168.110.240", "localhost", "127.0.0.1"],
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
+        protocol: "https",
+        hostname: "images.unsplash.com",
       },
     ],
   },
