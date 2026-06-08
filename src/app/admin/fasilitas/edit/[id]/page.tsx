@@ -162,9 +162,21 @@ export default function EditFasilitasPage({ params }: { params: Promise<{ id: st
                             lat: position.coords.latitude.toFixed(6), 
                             lng: position.coords.longitude.toFixed(6)
                           });
+                          toast.success("Lokasi berhasil didapatkan!");
                         },
                         (error) => {
-                          toast.error("Tidak dapat mengambil lokasi. Pastikan izin GPS di browser Anda diaktifkan.");
+                          let errorMsg = "Tidak dapat mengambil lokasi.";
+                          if (error.code === 1) errorMsg = "Izin lokasi ditolak oleh browser.";
+                          else if (error.code === 2) errorMsg = "Sinyal lokasi tidak tersedia (Position Unavailable).";
+                          else if (error.code === 3) errorMsg = "Waktu permintaan lokasi habis (Timeout).";
+                          
+                          toast.error(`${errorMsg} (${error.message})`);
+                          console.error("GPS Error:", error);
+                        },
+                        {
+                          enableHighAccuracy: true,
+                          timeout: 15000,
+                          maximumAge: 0
                         }
                       );
                     } else {

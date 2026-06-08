@@ -21,18 +21,24 @@ interface MapPickerProps {
 
 function LocationMarker({ lat, lng, onChange }: MapPickerProps) {
   const [position, setPosition] = useState<L.LatLng | null>(L.latLng(lat, lng));
-
-  useMapEvents({
+  const map = useMapEvents({
     click(e) {
       setPosition(e.latlng);
       onChange(e.latlng.lat.toFixed(6), e.latlng.lng.toFixed(6));
     },
   });
 
-  // Update marker if lat/lng props change from outside
+  // Update marker and PAN map if lat/lng props change from outside
   useEffect(() => {
-    setPosition(L.latLng(lat, lng));
-  }, [lat, lng]);
+    const newPos = L.latLng(lat, lng);
+    setPosition(newPos);
+    
+    // Auto-center the map smoothly to the new coordinates
+    map.flyTo(newPos, map.getZoom(), {
+      animate: true,
+      duration: 1.5 // detik
+    });
+  }, [lat, lng, map]);
 
   return position === null ? null : (
     <Marker position={position}></Marker>
